@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Alternative;
 use Illuminate\Database\Eloquent\Model;
 
 class Criteria extends Model
@@ -13,4 +14,11 @@ class Criteria extends Model
         'weight',
         'type',
     ];
+
+    public function alternatives()
+    {
+        return $this->belongsToMany(Alternative::class)
+            ->withPivot('value')
+            ->withTimestamps();
+    }
 }

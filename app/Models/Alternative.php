@@ -11,4 +11,10 @@ class Alternative extends Model
         'name',
         'address',
     ];
+
+    public function criterias() {
+        return $this->belongsToMany(Criteria::class)
+            ->withPivot('value')
+            ->withTimestamps();
+    }
 }
