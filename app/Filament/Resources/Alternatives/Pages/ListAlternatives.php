@@ -2,9 +2,10 @@
 
 namespace App\Filament\Resources\Alternatives\Pages;
 
-use App\Filament\Resources\Alternatives\AlternativeResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\Alternatives\AlternativeResource;
 
 class ListAlternatives extends ListRecords
 {

@@ -23,8 +23,8 @@ class AlternativeForm
                             ->autocomplete('off')
                             ->placeholder('Enter alternative name')
                             ->required(),
-                        Textarea::make('description')
-                            ->placeholder('Enter alternative description')
+                        Textarea::make('address')
+                            ->placeholder('Enter alternative address')
                             ->rows(3)
                             ->extraInputAttributes(['style' => 'resize: none;'])
                             ->columnSpanFull(),
@@ -36,8 +36,9 @@ class AlternativeForm
                     ->schema(function() {
                         return Criteria::all()->map(function($criteria) {
                             return TextInput::make("criteria_values.{$criteria->id}")
-                                ->label($criteria->title)
+                                ->label($criteria->title . ' - ' . $criteria->description)
                                 ->placeholder("Enter value for {$criteria->title}")
+                                ->autocomplete('off')
                                 ->required();
                         })->toArray();
                     })

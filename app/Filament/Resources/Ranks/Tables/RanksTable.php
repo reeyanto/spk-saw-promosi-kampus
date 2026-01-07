@@ -13,14 +13,16 @@ class RanksTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->recordUrl(null)
+            ->defaultSort('score', 'desc')
             ->columns([
                 TextColumn::make('alternative.name')
                     ->description(fn($record) => $record->alternative->address)
                     ->searchable()
                     ->numeric(),
                 TextColumn::make('score')
-                    ->numeric(decimalPlaces: 2)
-                    ->sortable(),
+                    ->badge()
+                    ->numeric(decimalPlaces: 2),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

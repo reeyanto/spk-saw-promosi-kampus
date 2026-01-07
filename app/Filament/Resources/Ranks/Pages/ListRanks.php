@@ -8,6 +8,7 @@ use Filament\Actions\Action;
 use Illuminate\Support\Facades\DB;
 use Filament\Resources\Pages\ListRecords;
 use App\Filament\Resources\Ranks\RankResource;
+use Filament\Support\Icons\Heroicon;
 
 class ListRanks extends ListRecords
 {
@@ -18,10 +19,9 @@ class ListRanks extends ListRecords
         return [
         Action::make('calculateSAW')
             ->label('Calculate SAW')
-            ->icon('heroicon-o-calculator')
+            ->icon(Heroicon::ArrowTrendingUp)
             ->requiresConfirmation()
             ->action(function () {
-
                 $criterias = Criteria::all();
 
                 // Ambil semua alternatif beserta nilai pivot

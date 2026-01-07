@@ -18,7 +18,7 @@ class AlternativesTable
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('address')
-                    ->searchable(),
+                    ->limit(50),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
