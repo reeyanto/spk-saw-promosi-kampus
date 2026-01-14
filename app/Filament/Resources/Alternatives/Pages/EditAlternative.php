@@ -42,4 +42,9 @@ class EditAlternative extends EditRecord
 
         $this->record->criterias()->sync($syncData);
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

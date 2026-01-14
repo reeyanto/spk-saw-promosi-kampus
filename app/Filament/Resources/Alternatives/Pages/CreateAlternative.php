@@ -25,4 +25,9 @@ class CreateAlternative extends CreateRecord
 
         return $alternative;
     }
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }
